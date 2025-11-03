@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI-434 Environment Guide</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <h1>AI-434 Environment Guide</h1>
+    <p>This tutorial will show you how to set up your environment and access our labfiles.</p>
+    
+    <h2 id="jupyter">JupyterLab</h2>
+    <p>This section shows you how to access our JupyterLab environment.</p>
+    <ol>
+        <li>
+            <p>Access your JupyterLab environment: <a id="jupyterLink"></a></p>
+        </li>
+        <li>
+            <p>
+                Input your password:
+                <code id="passwordField"></code>
+                <button id="copyBtn" title="Copy password" style="border:none;background:none;cursor:pointer;">
+                    📋
+                </button>
+            </p>
+        </li>
+        <li>
+            <p>You can find all of the files once you have logged in. You will have a <b>solved</b> version for each modules lab.</p>
+        </li>
+        <img src="img/jupyterlab.jpg" alt="", height="100%", width="100%">
+        <p>
+            <b>Notes:</b>
+            <ul>
+                <li>
+                    <p>In Jupyter Notebooks, you have cells that you can run. These cells can be run in any order, but it is recommended that you run all the cells starting from the first one.</p>
+                </li>
+                <li>
+                    <p>
+                        If you have an error that you can't fix, it is recommended that you <b>restart the kernel</b> and run the cells again.
+                    </p>
+                </li>
+            </ul>
+        </p>
+    </ol>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const params = new URLSearchParams(window.location.search);
+
+            const port = params.get("port");
+            const domain = params.get("domain");
+            const pass = params.get("pass");
+
+            const passwordEl = document.getElementById('passwordField');
+            const copyBtn = document.getElementById('copyBtn');
+
+            if (pass) {
+                passwordEl.innerText = pass;
+            } else {
+                passwordEl.innerText = "You can find your password in the email.";
+                copyBtn.style.display = "none"; // hide copy button if no password
+            }
+
+            if (port && domain) {
+                let jupyter_path = `https://${domain}/${port}`;
+                document.getElementById('jupyterLink').href = jupyter_path;
+                document.getElementById('jupyterLink').innerText = 'Link to Jupyter';
+            } else {
+                document.getElementById('jupyterLink').innerText = 'You can find the URL in your email.';
+            }
+
+            copyBtn.addEventListener('click', () => {
+                navigator.clipboard.writeText(passwordEl.innerText).then(() => {
+                    copyBtn.innerText = "✅"; // feedback
+                    setTimeout(() => copyBtn.innerText = "📋", 1500);
+                });
+            });
+        });
+    </script>
+
+
+</body>
+</html>
